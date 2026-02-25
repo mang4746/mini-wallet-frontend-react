@@ -38,6 +38,7 @@ export default function LoginForm() {
           placeholder="Contraseña"
           icon={<FiLock size={18} />}
           error={errors.password?.message}
+          showPasswordToggle
           {...register('password')}
         />
       </div>

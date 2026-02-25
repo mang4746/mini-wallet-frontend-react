@@ -1,14 +1,17 @@
 import {
   forwardRef,
+  useState,
   type ReactNode,
   type InputHTMLAttributes
 } from 'react'
+import { FiEye, FiEyeOff } from 'react-icons/fi'
 
 interface FormInputProps extends InputHTMLAttributes<HTMLInputElement> {
   icon?: ReactNode
   error?: string
   label?: string
   helperText?: string
+  showPasswordToggle?: boolean
 }
 
 const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
@@ -19,10 +22,22 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
       label,
       helperText,
       className = '',
+      type,
+      showPasswordToggle = false,
       ...props
     },
     ref
   ) => {
+    const [isVisiblePassword, setIsVisiblePassword] = useState(false)
+
+    const isPassword = type === 'password'
+    const inputType =
+      showPasswordToggle && isPassword
+        ? isVisiblePassword
+          ? 'text'
+          : 'password'
+        : type
+
     return (
       <div className="w-full">
         {label && (
@@ -48,9 +63,21 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
 
           <input
             ref={ref}
+            type={inputType}
             className="w-full bg-transparent outline-none"
             {...props}
           />
+
+          {showPasswordToggle && isPassword && (
+            <button
+              type="button"
+              onClick={() => setIsVisiblePassword((prev) => !prev)}
+              className="text-gray-400 hover:text-gray-600 transition-colors"
+              tabIndex={-1}
+            >
+              {isVisiblePassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+            </button>
+          )}
         </label>
 
         {error ? (
