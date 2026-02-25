@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FiUser, FiLock } from "react-icons/fi";
+import { FormInput } from '../../../components';
 
 interface FormErrors {
   email?: string
@@ -32,16 +33,14 @@ export default function LoginForm() {
     return Object.keys(newErrors).length === 0
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-
     if (!validate()) return
 
     setLoading(true)
 
-    // Simulación
     setTimeout(() => {
-      console.log('Formulario válido:', { email, password })
+      console.log({ email, password })
       setLoading(false)
     }, 1000)
   }
@@ -55,59 +54,24 @@ export default function LoginForm() {
       <div className="mt-5 space-y-4">
 
         {/* EMAIL */}
-        <div>
-          <label
-            className={`
-              input validator 
-              focus-within:ring-0
-              focus-within:ring-offset-0
-              focus-within:outline-none
-              focus-within:border-primary
-              transition-colors duration-200
-              ${errors.email ? 'input-error' : ''}
-            `}>
-            <FiUser className="text-gray-400" />
-            <input
-              type="text"
-              placeholder="Correo electrónico"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-            />
-          </label>
-
-          {errors.email && (
-            <p className="text-error text-xs mt-1">
-              {errors.email}
-            </p>
-          )}
-        </div>
+        <FormInput
+          type="text"
+          placeholder="Correo electrónico"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          icon={<FiUser size={18} />}
+          error={errors.email}
+        />
 
         {/* PASSWORD */}
-        <div>
-          <label className={`
-              input validator
-              focus-within:ring-0
-              focus-within:ring-offset-0
-              focus-within:outline-none
-              focus-within:border-primary
-              transition-colors duration-200
-              ${errors.password ? 'input-error' : ''}
-            `}>
-            <FiLock className="text-gray-400" />
-            <input
-              type="password"
-              placeholder="Contraseña"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-            />
-          </label>
-
-          {errors.password && (
-            <p className="text-error text-xs mt-1">
-              {errors.password}
-            </p>
-          )}
-        </div>
+        <FormInput
+          type="password"
+          placeholder="Contraseña"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          icon={<FiLock size={18} />}
+          error={errors.password}
+        />
       </div>
 
       <div className="mt-6">
