@@ -1,76 +1,44 @@
-import { useState } from 'react'
-import { FiUser, FiLock } from "react-icons/fi";
-import { FormInput } from '../../../components';
-
-interface FormErrors {
-  email?: string
-  password?: string
-}
+import { FiUser, FiLock } from 'react-icons/fi'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { FormInput } from '../../../components'
+import { loginSchema, type LoginFormData } from '../schemas'
 
 export default function LoginForm() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [errors, setErrors] = useState<FormErrors>({})
-  const [loading, setLoading] = useState(false)
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting }
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema)
+  })
 
-  const validate = () => {
-    const newErrors: FormErrors = {}
+  const onSubmit = async (data: LoginFormData) => {
+    console.log('Formulario válido:', data)
 
-    if (!email.trim()) {
-      newErrors.email = 'El correo es obligatorio'
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = 'Formato de correo inválido'
-    }
-
-    if (!password.trim()) {
-      newErrors.password = 'La contraseña es obligatoria'
-    } else if (password.length < 6) {
-      newErrors.password = 'Debe tener al menos 6 caracteres'
-    }
-
-    setErrors(newErrors)
-
-    return Object.keys(newErrors).length === 0
-  }
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!validate()) return
-
-    setLoading(true)
-
-    setTimeout(() => {
-      console.log({ email, password })
-      setLoading(false)
-    }, 1000)
+    await new Promise((resolve) => setTimeout(resolve, 1000))
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card-body">
+    <form onSubmit={handleSubmit(onSubmit)} className="card-body">
       <div className="text-center">
         <h2 className="text-3xl font-medium">Iniciar sesión</h2>
       </div>
 
       <div className="mt-5 space-y-4">
-
-        {/* EMAIL */}
         <FormInput
-          type="text"
           placeholder="Correo electrónico"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
           icon={<FiUser size={18} />}
-          error={errors.email}
+          error={errors.email?.message}
+          {...register('email')}
         />
 
-        {/* PASSWORD */}
         <FormInput
           type="password"
           placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
           icon={<FiLock size={18} />}
-          error={errors.password}
+          error={errors.password?.message}
+          {...register('password')}
         />
       </div>
 
@@ -78,9 +46,9 @@ export default function LoginForm() {
         <button
           type="submit"
           className="btn btn-primary btn-block"
-          disabled={loading}
+          disabled={isSubmitting}
         >
-          {loading ? 'Validando...' : 'Iniciar sesión'}
+          {isSubmitting ? 'Validando...' : 'Iniciar sesión'}
         </button>
       </div>
     </form>
