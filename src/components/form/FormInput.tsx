@@ -64,7 +64,7 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           <input
             ref={ref}
             type={inputType}
-            className="w-full bg-transparent outline-none"
+            className="w-full outline-none"
             {...props}
           />
 
