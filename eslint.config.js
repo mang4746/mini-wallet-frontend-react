@@ -19,5 +19,9 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      // Indentación de 2 espacios
+      indent: ['error', 2],
+    }
   },
 ])
