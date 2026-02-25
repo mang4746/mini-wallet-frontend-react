@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
     "@tailwindcss/vite": "^4.2.1",
+    "axios": "^1.13.5",
     "daisyui": "^5.5.19",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

@@ -1,15 +1,13 @@
 import { z } from 'zod'
 
 export const loginSchema = z.object({
-  email: z
+  user: z
     .string()
-    .min(1, 'El correo es obligatorio')
-    .email('Formato de correo inválido'),
+    .min(1, 'El usuario es obligatorio'),
 
   password: z
     .string()
     .min(1, 'La contraseña es obligatoria')
-    .min(6, 'Debe tener al menos 6 caracteres')
 })
 
 export type LoginFormData = z.infer<typeof loginSchema>
