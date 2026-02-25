@@ -46,7 +46,7 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           </label>
         )}
 
-        <label
+        <div
           className={`
             input validator
             flex items-center gap-2
@@ -62,10 +62,10 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           {icon && <span className="text-gray-400">{icon}</span>}
 
           <input
-            ref={ref}
             type={inputType}
             className="w-full outline-none"
             {...props}
+            ref={ref}
           />
 
           {showPasswordToggle && isPassword && (
@@ -78,7 +78,7 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
               {isVisiblePassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
             </button>
           )}
-        </label>
+        </div>
 
         {error ? (
           <p className="text-error text-xs mt-1">{error}</p>

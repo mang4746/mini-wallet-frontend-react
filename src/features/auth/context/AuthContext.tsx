@@ -1,51 +1,55 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-
-interface User {
-  id: number;
-  email: string;
-}
+import {
+  createContext,
+  useState,
+  type ReactNode,
+} from 'react'
 
 interface AuthContextType {
-  user: User | null;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
+  token: string | null
+  isAuthenticated: boolean
+  login: (token: string) => void
+  logout: () => void
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(() =>
-    JSON.parse(localStorage.getItem("user") || "null"),
-  );
+interface Props {
+  children: ReactNode
+}
 
-  const login = async (email: string, password: string) => {
-    // Simulamos login mock
-    await new Promise((res) => setTimeout(res, 1000));
-    if (email === "test@vitawallet.com" && password === "123456") {
-      const user = { id: 1, email };
-      setUser(user);
-      localStorage.setItem("user", JSON.stringify(user));
-      localStorage.setItem("token", "mock-jwt-token");
-    } else {
-      throw new Error("Credenciales incorrectas");
-    }
-  };
+export function AuthProvider({ children }: Props) {
+  const [token, setToken] = useState<string | null>(
+    localStorage.getItem('token')
+  )
+
+  const isAuthenticated = !!token
+
+  const login = (newToken: string) => {
+    localStorage.setItem('token', newToken)
+    setToken(newToken)
+  }
 
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
-  };
+    localStorage.removeItem('token')
+    setToken(null)
+  }
+
+  // Agregar token automáticamente a axios
+  /* useEffect(() => {
+    if (token) {
+      api.defaults.headers.common[
+        'Authorization'
+      ] = `Bearer ${token}`
+    } else {
+      delete api.defaults.headers.common['Authorization']
+    }
+  }, [token]) */
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider
+      value={{ token, isAuthenticated, login, logout }}
+    >
       {children}
     </AuthContext.Provider>
-  );
-};
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth debe usarse dentro de AuthProvider");
-  return context;
-};
+  )
+}
