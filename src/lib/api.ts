@@ -35,7 +35,7 @@ api.interceptors.response.use(
     if (status === 401 && token) {
       localStorage.removeItem('token')
       // window.location.href = '/login'
-      window.location.href
+      window.location.href = '/login'
     }
 
     return Promise.reject(error)

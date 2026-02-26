@@ -75,8 +75,6 @@ export function AuthProvider({ children }: Props) {
     setUser(null)
   }
 
-  /* if (loading) return <LoadingScreen /> */
-
   return (
     <AuthContext.Provider
       value={{

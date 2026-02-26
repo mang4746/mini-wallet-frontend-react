@@ -9,6 +9,7 @@ import type { ApiResponse } from '@/types/api'
 import { BiMessageAltError } from "react-icons/bi";
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { Alert } from '@/components/ui'
 
 export default function LoginForm() {
 
@@ -85,10 +86,7 @@ export default function LoginForm() {
 
           {/* Mensaje de error del backend */}
           {errors.root && (
-            <div role="alert" className="alert alert-error alert-soft py-1">
-              <BiMessageAltError size={18} />
-              <span className='font-medium'>{errors.root.message}</span>
-            </div>
+            <Alert variant="error" >{errors.root.message}</Alert>
           )}
         </div>
 

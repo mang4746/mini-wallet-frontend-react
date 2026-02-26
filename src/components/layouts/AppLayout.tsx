@@ -34,7 +34,7 @@ export default function AppLayout() {
         `}
       >
         <div className="p-6 text-center border-b border-gray-200">
-          <div className="text-primary font-bold text-lg flex items-center gap-2 mt-2">
+          <div className="text-sky-700 font-bold text-lg flex items-center gap-2 mt-2">
             <SiWalletconnect size={24} />
             Mini Wallet
           </div>
@@ -50,7 +50,7 @@ export default function AppLayout() {
                   end
                   className={({ isActive }) =>
                     `p-3 flex items-center gap-2 rounded ${isActive
-                      ? "font-bold text-primary bg-blue-100"
+                      ? "font-bold text-primary border-l-4 border-primary bg-blue-50"
                       : "font-semibold text-secondary hover:bg-gray-100"
                     }`
                   }
@@ -63,7 +63,7 @@ export default function AppLayout() {
                   end
                   className={({ isActive }) =>
                     `p-3 flex items-center gap-2 rounded ${isActive
-                      ? "font-bold text-primary bg-blue-100"
+                      ? "font-bold text-primary border-l-4 border-primary bg-blue-50"
                       : "font-semibold text-secondary hover:bg-gray-100"
                     }`
                   }
@@ -76,7 +76,7 @@ export default function AppLayout() {
                   end
                   className={({ isActive }) =>
                     `p-3 flex items-center gap-2 rounded ${isActive
-                      ? "font-bold text-primary bg-blue-100"
+                      ? "font-bold text-primary border-l-4 border-primary bg-blue-50"
                       : "font-semibold text-secondary hover:bg-gray-100"
                     }`
                   }
