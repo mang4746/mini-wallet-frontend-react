@@ -1,15 +1,13 @@
 import api from '@/lib/api'
 import type { ApiResponse } from '@/types/api'
-import type { LoginFormData } from '../schemas'
+import type { LoginFormData, RegisterFormData } from '../schemas'
+import type { AuthResponse, AuthUser } from '../types'
 
-interface LoginData {
-  token: string
-}
 
 export async function loginService(
   data: LoginFormData
-): Promise<ApiResponse<LoginData>> {
-  const response = await api.post<ApiResponse<LoginData>>(
+): Promise<ApiResponse<AuthResponse>> {
+  const response = await api.post<ApiResponse<AuthResponse>>(
     '/auth/login',
     {
       user: data.user,
@@ -17,5 +15,28 @@ export async function loginService(
     }
   )
 
+  return response.data
+}
+
+export async function registerService(
+  data: RegisterFormData
+): Promise<ApiResponse<AuthResponse>> {
+  const response = await api.post<ApiResponse<AuthResponse>>(
+    '/auth/register',
+    {
+      email: data.email,
+      password: data.password,
+      password_confirmation: data.passwordConfirmation,
+      first_name: data.firstName,
+      last_name: data.lastName,
+      birth_date: data.birthDate
+    }
+  )
+
+  return response.data
+}
+
+export async function meService(): Promise<ApiResponse<AuthUser>> {
+  const response = await api.get<ApiResponse<AuthUser>>('/auth/me')
   return response.data
 }

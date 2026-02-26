@@ -38,7 +38,7 @@ export default function LoginForm() {
 
       const token = response.data.token
 
-      login(token) // Guardar sesión
+      await login(token) // Guardar sesión
       navigate('/dashboard') // Redirigir
 
     } catch (error: any) {

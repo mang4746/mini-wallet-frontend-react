@@ -2,10 +2,11 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useState } from 'react'
 import { MdArrowBackIos, MdLogout, MdOutlineCurrencyExchange } from "react-icons/md";
-import { IoMenu, IoSettingsOutline } from 'react-icons/io5';
+import { IoMenu } from 'react-icons/io5';
 import { SiWalletconnect } from "react-icons/si";
 import { GoHome } from 'react-icons/go';
 import { TbBrandCashapp } from 'react-icons/tb';
+import { FiUser } from 'react-icons/fi';
 
 export default function AppLayout() {
   const { logout } = useAuth()
@@ -117,7 +118,8 @@ export default function AppLayout() {
 
           <div className="flex items-center gap-4">
             <button className="btn">
-              <IoSettingsOutline size={18} />
+              <FiUser size={18} />
+              Perfil
             </button>
             <button className="btn" onClick={logout}>
               <MdLogout size={18} />

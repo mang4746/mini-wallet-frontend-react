@@ -34,7 +34,8 @@ api.interceptors.response.use(
     // Solo cerrar sesión si el usuario YA estaba autenticado
     if (status === 401 && token) {
       localStorage.removeItem('token')
-      window.location.href = '/login'
+      // window.location.href = '/login'
+      window.location.href
     }
 
     return Promise.reject(error)

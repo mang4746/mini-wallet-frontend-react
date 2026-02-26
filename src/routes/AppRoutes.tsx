@@ -4,7 +4,9 @@ import dashboardRoutes from '../features/dashboard/routes'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 
 export default function AppRoutes() {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, loading } = useAuth()
+
+
 
   const element = useRoutes([
     ...authRoutes,
@@ -24,6 +26,8 @@ export default function AppRoutes() {
       ),
     },
   ])
+
+  if (loading) return null
 
   return element
 }
