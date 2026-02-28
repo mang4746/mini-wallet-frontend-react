@@ -1,12 +1,13 @@
 export interface CurrencyType {
-  id: number
+  id: string
   code: string
   name: string
   currency_type: 'FIAT' | 'CRYPTO'
+  precision: number
 }
 
 export interface WalletType {
-  id: number
+  id: string
   balance: string
   currency: CurrencyType
 }

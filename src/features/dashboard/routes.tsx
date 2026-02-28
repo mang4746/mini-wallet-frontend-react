@@ -1,4 +1,3 @@
-// src/features/auth/routes.tsx
 import { type RouteObject } from 'react-router-dom'
 import { AppLayout } from '../../components'
 import { DashboardPage } from './pages'

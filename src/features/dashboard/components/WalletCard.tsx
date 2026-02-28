@@ -1,5 +1,6 @@
 import { FiDollarSign } from 'react-icons/fi'
 import type { WalletType } from '../types'
+import { formatFixedNoRound } from '@/utils'
 
 interface Props {
   wallet: WalletType
@@ -32,8 +33,8 @@ export default function WalletCard({ wallet }: Props) {
 
         <div className="flex items-center gap-2">
           <FiDollarSign size={22} className='font-bold' />
-          <p className="text-2xl font-bold">
-            {balance}
+          <p className="text-base-content text-2xl font-semibold">
+            {formatFixedNoRound(balance, currency.precision)}
           </p>
 
         </div>

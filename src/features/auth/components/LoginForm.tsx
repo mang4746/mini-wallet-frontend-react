@@ -6,7 +6,6 @@ import { loginSchema, type LoginFormData } from '../schemas'
 import { Link } from 'react-router-dom'
 import { loginService } from '../services/authService'
 import type { ApiResponse } from '@/types/api'
-import { BiMessageAltError } from "react-icons/bi";
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { Alert } from '@/components/ui'
@@ -86,7 +85,7 @@ export default function LoginForm() {
 
           {/* Mensaje de error del backend */}
           {errors.root && (
-            <Alert variant="error" >{errors.root.message}</Alert>
+            <Alert variant="error">{errors.root.message}</Alert>
           )}
         </div>
 

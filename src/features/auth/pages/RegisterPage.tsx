@@ -1,6 +1,6 @@
 import { RegisterForm } from "../components";
 
-function RegisterPage() {
+export default function RegisterPage() {
   return (
     <>
       <div className="min-h-screen flex items-center justify-center">
@@ -18,5 +18,3 @@ function RegisterPage() {
     </>
   );
 }
-
-export default RegisterPage;
