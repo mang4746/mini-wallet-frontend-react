@@ -43,7 +43,7 @@ export default function HistoryFilter({ value, onChange }: Props) {
       {value && (
         <button
           onClick={handleClear}
-          className="btn btn-link text-neutral no-underline btn-sm btn-circle hover:bg-base-200/50"
+          className="btn btn-link text-base-content no-underline btn-sm btn-circle hover:bg-base-200/50"
         >
           <IoClose size={18} />
         </button>
