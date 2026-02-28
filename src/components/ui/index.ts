@@ -1,3 +1,5 @@
 export { default as LoadingScreen } from './LoadingScreen'
 export { default as Alert } from './Alert'
 export { default as GlobalAlert } from './GlobalAlert'
+export { default as Pagination } from './Pagination'
+export { default as Modal } from './Modal'

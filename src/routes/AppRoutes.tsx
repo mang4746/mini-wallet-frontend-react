@@ -3,6 +3,7 @@ import authRoutes from '../features/auth/routes'
 import dashboardRoutes from '../features/dashboard/routes'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import exchangeRoutes from '@/features/exchange/routes'
+import historyRoutes from '@/features/history/routes'
 
 export default function AppRoutes() {
   const { isAuthenticated, loading } = useAuth()
@@ -22,6 +23,14 @@ export default function AppRoutes() {
 
     // Rutas Exchange
     ...exchangeRoutes.map(route => ({
+      ...route,
+      element: isAuthenticated
+        ? route.element
+        : <Navigate to="/login" replace />,
+    })),
+
+    // Rutas History
+    ...historyRoutes.map(route => ({
       ...route,
       element: isAuthenticated
         ? route.element

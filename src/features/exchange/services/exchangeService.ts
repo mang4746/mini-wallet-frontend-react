@@ -1,18 +1,18 @@
 import api from '@/lib/api'
-import type { ApiResponse } from '@/types/api'
+import type { ApiResponse, PaginationType } from '@/types/api'
 import type {
-  ExchangePreviewResponse,
   ExchangeConfirmResponse,
   ExchangeRejectResponse,
+  CurrencyExchangeType,
 } from '../types'
 import type { ExchangeFormData } from '../schemas'
 
 /* Crea un exchange (preview) */
 export async function createExchangeService(
   data: ExchangeFormData
-): Promise<ApiResponse<ExchangePreviewResponse>> {
+): Promise<ApiResponse<CurrencyExchangeType>> {
 
-  const response = await api.post<ApiResponse<ExchangePreviewResponse>>(
+  const response = await api.post<ApiResponse<CurrencyExchangeType>>(
     '/exchange/exchanges',
     {
       exchange: {
@@ -40,13 +40,30 @@ export async function confirmExchangeService(
 }
 
 
-/* Rechaza un exchange */
+/* Cancela un exchange */
 export async function rejectExchangeService(
   exchangeId: string
 ): Promise<ApiResponse<ExchangeRejectResponse>> {
 
   const response = await api.patch<ApiResponse<ExchangeRejectResponse>>(
     `/exchange/exchanges/${exchangeId}/reject`
+  )
+
+  return response.data
+}
+
+/* Lista exchanges con paginación y filtro */
+export async function listExchangesService(params: {
+  page?: number
+  per_page?: number
+  status?: string
+}): Promise<ApiResponse<CurrencyExchangeType[], { pagination: PaginationType }>> {
+
+  const response = await api.get<ApiResponse<CurrencyExchangeType[], { pagination: PaginationType }>>(
+    '/exchange/exchanges',
+    {
+      params
+    }
   )
 
   return response.data

@@ -13,7 +13,7 @@ export default function AppLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
 
   return (
-    <div className="flex h-screen overflow-hidden bg-base-200">
+    <div className="flex h-screen overflow-hidden bg-base-200/50">
 
       {/* SIDEBAR */}
       <aside
@@ -51,8 +51,8 @@ export default function AppLayout() {
                     end={end}
                     className={({ isActive }) =>
                       `p-3 flex items-center gap-2 rounded ${isActive
-                        ? "font-bold text-primary border-l-4 border-primary bg-base-200"
-                        : "font-semibold text-secondary hover:bg-base-200"
+                        ? "font-bold text-primary border-l-4 border-primary bg-primary/5"
+                        : "font-semibold text-secondary hover:bg-base-200/40"
                       }`
                     }
                   >
@@ -78,7 +78,7 @@ export default function AppLayout() {
       <div className="flex flex-col flex-1">
 
         {/* HEADER */}
-        <header className="h-12 flex items-center justify-between px-4 py-8 bg-base-200 flex-shrink-0">
+        <header className="h-12 flex items-center justify-between px-4 py-8 bg-base-200/50 flex-shrink-0">
           <div className="flex items-center gap-4">
             <button
               className="btn btn-link text-secondary"

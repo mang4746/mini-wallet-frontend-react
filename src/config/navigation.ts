@@ -23,7 +23,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     label: "Historial",
-    path: "/other",
+    path: "/history",
     icon: MdOutlineHistory,
     end: true,
   },

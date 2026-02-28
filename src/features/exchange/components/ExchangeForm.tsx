@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { exchangeSchema, type ExchangeFormData } from '../schemas/exchangeSchema'
-import type { ExchangePreviewResponse } from '../types'
+import type { CurrencyExchangeType } from '../types'
 import type { ApiResponse } from '@/types/api'
 import { confirmExchangeService, createExchangeService, rejectExchangeService } from '../services/exchangeService'
 import FormSelect from '@/components/form/FormSelect'
@@ -12,11 +12,10 @@ import { FormInput } from '@/components'
 import { FiDollarSign } from 'react-icons/fi'
 import { Alert, LoadingScreen } from '@/components/ui'
 import { GrMoney } from 'react-icons/gr'
-import { formatDateES, formatFixedNoRound, formatMaxDecimalsNoRound } from '@/utils'
 import { useAlert } from '@/hooks'
-import { IoAlertCircleOutline, IoCheckmarkCircleOutline } from 'react-icons/io5'
-import { BiMessageAltError } from 'react-icons/bi'
+import { IoAlertCircleOutline } from 'react-icons/io5'
 import { MdOutlineCancel } from 'react-icons/md'
+import ExchangeDetails from './ExchangeDetails'
 
 export default function ExchangeForm() {
 
@@ -29,9 +28,9 @@ export default function ExchangeForm() {
 
   // Steps
   const [step, setStep] = useState<1 | 2>(1)
-  const [previewData, setPreviewData] = useState<ExchangePreviewResponse | null>(null)
+  const [previewData, setPreviewData] = useState<CurrencyExchangeType | null>(null)
 
-  // Messages
+  // Mensajes
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -117,11 +116,11 @@ export default function ExchangeForm() {
           reset()
 
           // 👇 AQUÍ ABRES EL SEGUNDO ALERT
-          showAlert({
+          /* showAlert({
             icon: <IoCheckmarkCircleOutline size={60} className='text-success' />,
             title: "Intercambio confirmado",
             subtitle: "Tu operación se realizó correctamente",
-          })
+          }) */
         },
       })
     } catch (error: any) {
@@ -268,51 +267,9 @@ export default function ExchangeForm() {
             }`}
         >
           {step === 2 && previewData && (
-
             <>
-              <div className="grid grid-cols-12 gap-4 mb-5">
-                <div className="col-span-12 md:col-span-6">
-                  <div className='card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 border border-base-300 rounded-lg p-2'>
-                    <div className='text-base font-medium text-accent mb-2'>Estás enviando</div>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className='flex items-center gap-1 text-base-content text-xl'><FiDollarSign size={18} /> {formatFixedNoRound(previewData.amount_from, previewData.from_wallet.currency.precision)}</div>
-                        <div className='font-semibold text-secondary text-sm'>{previewData.from_wallet.currency.code} - {previewData.from_wallet.currency.name}</div>
-                      </div>
-                      <span className="badge rounded-full text-secondary">{previewData.from_wallet.currency.currency_type}</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-span-12 md:col-span-6">
-                  <div className='card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 border border-base-300 rounded-lg p-2'>
-                    <div className='text-base font-medium text-accent mb-2'>Estás recibiendo</div>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className='flex items-center gap-1 text-base-content text-xl'><FiDollarSign size={18} /> {formatFixedNoRound(previewData.amount_to, previewData.to_wallet.currency.precision)}</div>
-                        <div className='font-semibold text-secondary text-sm'>{previewData.to_wallet.currency.code} - {previewData.to_wallet.currency.name}</div>
-                      </div>
-                      <span className="badge rounded-full text-secondary">{previewData.to_wallet.currency.currency_type}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="badge badge-soft badge-warning w-full h-full p-2">
-                <div className="flex w-full">
-                  <div className="grid grow place-items-center text-secondary">
-                    <div>Tasa de cambio</div>
-                    <div className='font-semibold'>1 {previewData.from_wallet.currency.code} ≈ {formatMaxDecimalsNoRound(previewData.rate, 10)} {previewData.to_wallet.currency.code}</div>
-                  </div>
-                  <div className="divider divider-horizontal"></div>
-                  <div className="grid grow place-items-center text-secondary">
-                    <div>Fecha de Intercambio</div>
-                    <div className='font-semibold'>
-                      {formatDateES(previewData.created_at)}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+              <ExchangeDetails currencyExchange={previewData} previewMode />
+              
               <div className="mt-4 flex gap-2">
                 <button
                   className='btn btn-link no-underline text-error'
@@ -327,8 +284,7 @@ export default function ExchangeForm() {
                 >
                   {false ? (
                     <>
-                      <span className="loading loading-spinner"></span>
-                      Validando
+                      <span className="loading loading-spinner"></span> Validando
                     </>
                   ) : 'Confirmar'}
                 </button>

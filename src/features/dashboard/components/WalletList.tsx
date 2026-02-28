@@ -32,11 +32,8 @@ export default function WalletList() {
     fetchWallets()
   }, [])
 
-  if (loading) {
-    return (
-      <LoadingScreen />
-    )
-  }
+  if (loading)
+    return <LoadingScreen />
 
   if (error)
     return <Alert variant="error" className='mt-6'>{error}</Alert>
@@ -46,8 +43,8 @@ export default function WalletList() {
 
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-6">
-      {wallets.map(wallet => (
-        <WalletCard key={wallet.id} wallet={wallet} />
+      {wallets.map(item => (
+        <WalletCard key={item.id} wallet={item} />
       ))}
     </div>
   )

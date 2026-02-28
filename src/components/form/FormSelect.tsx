@@ -67,7 +67,7 @@ const FormSelect = forwardRef<HTMLSelectElement, FormSelectProps>(
 
             {options.map((option) => (
               <option
-                className='hover:bg-base-200 active:font-semibold active:text-gray-800'
+                className='hover:font-semibold active:text-neutral active:font-semibold active:bg-base-200'
                 key={option.value}
                 value={option.value}
               >
