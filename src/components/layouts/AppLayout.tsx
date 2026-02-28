@@ -1,11 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useState } from 'react'
-import { MdArrowBackIos, MdLogout, MdOutlineCurrencyExchange, MdOutlineHistory } from "react-icons/md";
+import { MdArrowBackIos, MdLogout } from "react-icons/md";
 import { IoMenu } from 'react-icons/io5';
 import { SiWalletconnect } from "react-icons/si";
-import { GoHome } from 'react-icons/go';
 import { FiUser } from 'react-icons/fi';
+import { menuItems } from "@/config/navigation";
 
 export default function AppLayout() {
   const { logout } = useAuth()
@@ -44,45 +44,22 @@ export default function AppLayout() {
             <li>
               <h2 className="menu-title">Menu</h2>
               <ul className='space-y-2'>
-                <NavLink
-                  to="/dashboard"
-                  end
-                  className={({ isActive }) =>
-                    `p-3 flex items-center gap-2 rounded ${isActive
-                      ? "font-bold text-primary border-l-4 border-primary bg-base-200"
-                      : "font-semibold text-secondary hover:bg-base-200"
-                    }`
-                  }
-                >
-                  <GoHome size={24} />
-                  Inicio
-                </NavLink>
-                <NavLink
-                  to="/exchange"
-                  end
-                  className={({ isActive }) =>
-                    `p-3 flex items-center gap-2 rounded ${isActive
-                      ? "font-bold text-primary border-l-4 border-primary bg-base-200"
-                      : "font-semibold text-secondary hover:bg-base-200"
-                    }`
-                  }
-                >
-                  <MdOutlineCurrencyExchange size={20} />
-                  Intercambio
-                </NavLink>
-                <NavLink
-                  to="/other"
-                  end
-                  className={({ isActive }) =>
-                    `p-3 flex items-center gap-2 rounded ${isActive
-                      ? "font-bold text-primary border-l-4 border-primary bg-base-200"
-                      : "font-semibold text-secondary hover:bg-base-200"
-                    }`
-                  }
-                >
-                  <MdOutlineHistory size={24} />
-                  Historial
-                </NavLink>
+                {menuItems.map(({ label, path, icon: Icon, end }) => (
+                  <NavLink
+                    key={path}
+                    to={path}
+                    end={end}
+                    className={({ isActive }) =>
+                      `p-3 flex items-center gap-2 rounded ${isActive
+                        ? "font-bold text-primary border-l-4 border-primary bg-base-200"
+                        : "font-semibold text-secondary hover:bg-base-200"
+                      }`
+                    }
+                  >
+                    <Icon size={24} />
+                    {label}
+                  </NavLink>
+                ))}
               </ul>
             </li>
           </ul>

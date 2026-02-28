@@ -101,7 +101,7 @@ export default function ExchangeForm() {
     try {
       showAlert({
         icon: <IoAlertCircleOutline size={60} />,
-        title: "Confirmar intercambio?",
+        title: "¿Confirmar intercambio?",
         subtitle: "Esta acción no se puede deshacer",
         showAcceptButton: true,
         onAccept: async () => {
