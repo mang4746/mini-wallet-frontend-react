@@ -1,2 +1,2 @@
-export { default as GuestLayout } from './GuestLayout'
-export { default as AppLayout } from './AppLayout'
+export * from './guest'
+export * from './app'
