@@ -115,7 +115,7 @@ export default function ExchangeForm() {
           setPreviewData(null)
           reset()
 
-          // 👇 AQUÍ ABRES EL SEGUNDO ALERT
+          // SEGUNDO ALERT
           /* showAlert({
             icon: <IoCheckmarkCircleOutline size={60} className='text-success' />,
             title: "Intercambio confirmado",

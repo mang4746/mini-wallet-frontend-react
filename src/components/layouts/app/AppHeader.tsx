@@ -2,6 +2,8 @@ import { MdArrowBackIos, MdLogout } from "react-icons/md";
 import { IoMenu } from "react-icons/io5";
 import { FiUser } from "react-icons/fi";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { Link } from "react-router-dom";
+import { useAlert } from "@/hooks";
 
 interface AppHeaderProps {
   isSidebarOpen: boolean;
@@ -9,7 +11,23 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({ isSidebarOpen, toggleSidebar }: AppHeaderProps) {
+  
   const { logout } = useAuth();
+  const { showAlert } = useAlert()
+  
+  const handleLogout = async () => {
+    showAlert({
+      icon: <MdLogout size={60} />,
+      title: "Cerrar sesión",
+      subtitle: "¿Esta seguro de cerrar su sesión actual?",
+      showAcceptButton: true,
+      labelAcceptButton: 'Cerrar Sesión',
+      labelRejectButton: 'Cancelar',
+      onAccept: async () => {
+        logout();
+      },
+    })
+  }
 
   return (
     <header className="h-12 flex items-center justify-between px-4 py-8 bg-base-200/50 flex-shrink-0">
@@ -44,14 +62,14 @@ export function AppHeader({ isSidebarOpen, toggleSidebar }: AppHeaderProps) {
           </svg>
         </label>
 
-        <button className="btn btn-link no-underline text-base-content">
+        <Link className="btn btn-link no-underline text-base-content" to="/profile">
           <FiUser size={18} />
           Perfil
-        </button>
+        </Link>
 
         <button
           className="btn btn-link no-underline text-base-content"
-          onClick={logout}
+          onClick={handleLogout}
         >
           <MdLogout size={18} />
           Cerrar Sesión

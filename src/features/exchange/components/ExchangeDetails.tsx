@@ -43,7 +43,7 @@ export default function ExchangeDetails({
         <div className="col-span-12 md:col-span-6">
           <div className="card bg-base-100 shadow-md border border-base-300 rounded-lg p-3">
             <div className="text-base font-medium text-accent mb-2">
-              { previewMode ? "Estás enviando" : "Enviaste" } 
+              Monto origen
             </div>
 
             <div className="flex items-center justify-between">
@@ -73,7 +73,7 @@ export default function ExchangeDetails({
         <div className="col-span-12 md:col-span-6">
           <div className="card bg-base-100 shadow-md border border-base-300 rounded-lg p-3">
             <div className="text-base font-medium text-accent mb-2">
-              { previewMode ? "Estás recibiendo" : "Recibiste" } 
+              Monto destino
             </div>
 
             <div className="flex items-center justify-between">

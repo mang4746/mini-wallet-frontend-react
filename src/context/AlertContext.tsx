@@ -6,6 +6,8 @@ type AlertOptions = {
   subtitle: string
   icon?: ReactNode
   showAcceptButton?: boolean
+  labelAcceptButton?: string
+  labelRejectButton?: string
   onAccept?: () => void
   onReject?: () => void
 }

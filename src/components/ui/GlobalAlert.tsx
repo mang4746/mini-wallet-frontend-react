@@ -5,6 +5,8 @@ type Props = {
   subtitle: string
   icon?: ReactNode
   showAcceptButton?: boolean
+  labelAcceptButton?: string
+  labelRejectButton?: string
   onAccept?: () => void
   onReject?: () => void
   onClose: () => void
@@ -15,6 +17,8 @@ const GlobalAlert = ({
   subtitle,
   icon,
   showAcceptButton = false,
+  labelAcceptButton = 'Aceptar',
+  labelRejectButton = 'Cerrar',
   onAccept,
   onReject,
   onClose
@@ -58,7 +62,7 @@ const GlobalAlert = ({
       <div className="modal-box text-center max-w-sm">
         {icon && <div className="flex justify-center">{icon}</div>}
 
-        <h3 className="font-semibold text-xl">{title}</h3>
+        <h3 className="font-semibold text-xl mt-2">{title}</h3>
         <p className="text-base-content/70">{subtitle}</p>
 
         <div className="modal-action justify-center">
@@ -72,7 +76,7 @@ const GlobalAlert = ({
                 <span className="loading loading-spinner"></span>
                 Procesando...
               </>
-            ) : 'Cerrar'}
+            ) : labelRejectButton}
           </button>
 
           {showAcceptButton && (
@@ -86,7 +90,7 @@ const GlobalAlert = ({
                   <span className="loading loading-spinner"></span>
                   Procesando...
                 </>
-              ) : 'Aceptar'}
+              ) : labelAcceptButton}
             </button>
           )}
         </div>

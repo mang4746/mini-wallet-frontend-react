@@ -1,4 +1,3 @@
-// src/features/auth/routes.tsx
 import { type RouteObject } from 'react-router-dom'
 import { GuestLayout } from '../../components'
 import { LoginPage, RegisterPage } from './pages'
