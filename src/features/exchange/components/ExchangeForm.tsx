@@ -13,16 +13,27 @@ import { FiDollarSign } from 'react-icons/fi'
 import { Alert, LoadingScreen } from '@/components/ui'
 import { GrMoney } from 'react-icons/gr'
 import { formatDateES, formatFixedNoRound, formatMaxDecimalsNoRound } from '@/utils'
+import { useAlert } from '@/hooks'
+import { IoAlertCircleOutline, IoCheckmarkCircleOutline } from 'react-icons/io5'
+import { BiMessageAltError } from 'react-icons/bi'
+import { MdOutlineCancel } from 'react-icons/md'
 
 export default function ExchangeForm() {
 
+  const { showAlert } = useAlert()
+
+  // Wallets
   const [walletsOptionsOrigen, setWalletsOptionsOrigen] = useState<WalletType[]>([])
   const [walletsOptionsDestino, setWalletsOptionsDestino] = useState<WalletType[]>([])
   const [loadingWallets, setLoadingWallets] = useState(true)
-  const [errorWallets, setErrorWallets] = useState<string | null>(null)
 
+  // Steps
   const [step, setStep] = useState<1 | 2>(1)
   const [previewData, setPreviewData] = useState<ExchangePreviewResponse | null>(null)
+
+  // Messages
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const {
     register,
@@ -41,7 +52,7 @@ export default function ExchangeForm() {
         const response = await getWalletsService()
 
         if (!response.success || !response.data) {
-          setErrorWallets(response.message || 'Error al cargar las wallets')
+          setErrorMessage(response.message || 'Error al cargar las wallets')
           return
         }
 
@@ -49,7 +60,7 @@ export default function ExchangeForm() {
         setWalletsOptionsDestino(response.data)
       } catch (err: any) {
         const apiError = err.response?.data as ApiResponse<null>
-        setErrorWallets(apiError?.message || 'Error cargando wallets')
+        setErrorMessage(apiError?.message || 'Error cargando wallets')
       } finally {
         setLoadingWallets(false)
       }
@@ -60,8 +71,6 @@ export default function ExchangeForm() {
 
   const onSubmit = async (data: ExchangeFormData) => {
     try {
-
-      console.log(data)
 
       const response = await createExchangeService({
         fromWallet: data.fromWallet,
@@ -90,17 +99,31 @@ export default function ExchangeForm() {
     if (!previewData) return
 
     try {
-      const response = await confirmExchangeService(previewData.id)
+      showAlert({
+        icon: <IoAlertCircleOutline size={60} />,
+        title: "Confirmar intercambio?",
+        subtitle: "Esta acción no se puede deshacer",
+        showAcceptButton: true,
+        onAccept: async () => {
 
-      if (!response.success) {
-        alert(response.message)
-        return
-      }
+          const response = await confirmExchangeService(previewData.id)
+          if (!response.success) {
+            setErrorMessage(response.message || 'Error al confirmar el intercambio')
+            return
+          }
+          setSuccessMessage('Intercambio confirmado correctamente')
+          setStep(1)
+          setPreviewData(null)
+          reset()
 
-      alert('Exchange confirmado correctamente ✅')
-      setStep(1)
-      setPreviewData(null)
-
+          // 👇 AQUÍ ABRES EL SEGUNDO ALERT
+          showAlert({
+            icon: <IoCheckmarkCircleOutline size={60} className='text-success' />,
+            title: "Intercambio confirmado",
+            subtitle: "Tu operación se realizó correctamente",
+          })
+        },
+      })
     } catch (error: any) {
       alert(error.response?.data?.message || 'Error inesperado')
     }
@@ -110,22 +133,41 @@ export default function ExchangeForm() {
     if (!previewData) return
 
     try {
-      await rejectExchangeService(previewData.id)
+      showAlert({
+        icon: <MdOutlineCancel size={55} />,
+        title: "¿Cancelar intercambio?",
+        subtitle: "Esta acción no se puede deshacer",
+        showAcceptButton: true,
+        onAccept: async () => {
 
-      setStep(1)
-      setPreviewData(null)
+          await rejectExchangeService(previewData.id)
+          setSuccessMessage('Intercambio cancelado correctamente')
+          setStep(1)
+          setPreviewData(null)
+          reset()
 
+        },
+      })
     } catch (error: any) {
       alert(error.response?.data?.message || 'Error inesperado')
     }
   }
 
-  /* if (loadingWallets) {
+  if (loadingWallets) {
     return <LoadingScreen />
-  } */
+  }
 
   return (
     <>
+      {/* Mensajes */}
+      {errorMessage && (
+        <Alert variant="error" closable onClose={() => setErrorMessage(null)}>{errorMessage}</Alert>
+      )}
+      {successMessage && (
+        <Alert variant="success" closable onClose={() => setSuccessMessage(null)}>{successMessage}</Alert>
+      )}
+
+      {/* Tabs */}
       <div role="tablist" className="tabs tabs-border">
         <button
           role="tab"
@@ -144,8 +186,8 @@ export default function ExchangeForm() {
         </button>
       </div>
 
+      {/* Contenido de Tabs */}
       <div className="mt-6 relative overflow-hidden">
-
         {/* Paso 1 */}
         <div
           className={`transition-all duration-600 transform ${step === 1
@@ -296,20 +338,6 @@ export default function ExchangeForm() {
           )}
         </div>
       </div>
-
-      {/* <br />
-
-      <div className="card bg-base-100 shadow-md p-6 max-w-md mx-auto">
-
-        {step === 1 && (
-          
-        )}
-
-        {step === 2 && previewData && (
-          
-        )}
-
-      </div> */}
 
     </>
   )

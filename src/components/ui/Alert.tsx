@@ -1,5 +1,5 @@
-import { BiMessageAltError } from 'react-icons/bi'
-import type { ReactNode } from 'react'
+import { BiMessageAltError, BiX } from 'react-icons/bi'
+import { useState, type ReactNode } from 'react'
 
 type AlertVariant = 'error' | 'info' | 'success' | 'warning'
 
@@ -9,6 +9,8 @@ interface AlertProps {
   icon?: ReactNode
   className?: string
   children?: ReactNode
+  closable?: boolean
+  onClose?: () => void
 }
 
 const variantClasses: Record<AlertVariant, string> = {
@@ -23,18 +25,39 @@ export default function Alert({
   message,
   icon,
   className,
-  children
+  children,
+  closable = false,
+  onClose
 }: AlertProps) {
+  const [visible, setVisible] = useState(true)
+
+  if (!visible) return null
+
+  const handleClose = () => {
+    setVisible(false)
+    onClose?.()
+  }
+
   return (
     <div
       role="alert"
-      className={`alert alert-soft py-2 ${variantClasses[variant]} ${className ?? ''}`}
+      className={`alert alert-soft py-2 flex justify-between items-center ${variantClasses[variant]} ${className ?? ''}`}
     >
-      {icon ?? <BiMessageAltError size={18} />}
+      <div className="flex items-center gap-2">
+        {icon ?? <BiMessageAltError size={18} />}
+        <span className="font-medium">
+          {message ?? children}
+        </span>
+      </div>
 
-      <span className="font-medium">
-        {message ?? children}
-      </span>
+      {closable && (
+        <button
+          onClick={handleClose}
+          className="btn btn-link no-underline text-secondary btn-xs"
+        >
+          <BiX size={16} />
+        </button>
+      )}
     </div>
   )
 }

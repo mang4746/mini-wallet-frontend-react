@@ -1,11 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useState } from 'react'
-import { MdArrowBackIos, MdLogout, MdOutlineCurrencyExchange } from "react-icons/md";
+import { MdArrowBackIos, MdLogout, MdOutlineCurrencyExchange, MdOutlineHistory } from "react-icons/md";
 import { IoMenu } from 'react-icons/io5';
 import { SiWalletconnect } from "react-icons/si";
 import { GoHome } from 'react-icons/go';
-import { TbBrandCashapp } from 'react-icons/tb';
 import { FiUser } from 'react-icons/fi';
 
 export default function AppLayout() {
@@ -81,8 +80,8 @@ export default function AppLayout() {
                     }`
                   }
                 >
-                  <TbBrandCashapp size={24} />
-                  Precios Cripto
+                  <MdOutlineHistory size={24} />
+                  Historial
                 </NavLink>
               </ul>
             </li>

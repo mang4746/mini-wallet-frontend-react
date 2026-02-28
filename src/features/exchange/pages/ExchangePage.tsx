@@ -2,7 +2,7 @@ import { ExchangeForm } from "../components";
 
 export default function ExchangePage() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto p-4">
 
       {/* Titulo */}
       <h1 className="text-2xl font-semibold">Intercambio</h1>
