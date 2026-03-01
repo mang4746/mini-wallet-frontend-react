@@ -5,7 +5,12 @@ import WalletCard from './WalletCard'
 import type { ApiResponse } from '@/types/api'
 import { Alert, LoadingScreen } from '@/components/ui'
 
-export default function WalletList() {
+interface Props {
+  onlyTwoColumn?: true
+  refreshKey?: number
+}
+
+export default function WalletList({ onlyTwoColumn, refreshKey }: Props) {
   const [wallets, setWallets] = useState<WalletType[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -30,7 +35,7 @@ export default function WalletList() {
     }
 
     fetchWallets()
-  }, [])
+  }, [refreshKey])
 
   if (loading)
     return <LoadingScreen />
@@ -42,7 +47,7 @@ export default function WalletList() {
     return <Alert className='mt-6'>No tienes wallets disponibles</Alert>
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-6">
+    <div className={`grid gap-6 grid-cols-1 ${onlyTwoColumn ? 'md:grid-cols-2' : 'md:grid-cols-3'} mt-6`}>
       {wallets.map(item => (
         <WalletCard key={item.id} wallet={item} />
       ))}

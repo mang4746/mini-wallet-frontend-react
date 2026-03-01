@@ -21,12 +21,12 @@ export default function ExchangeDetails({
 
       {/* STATUS SECTION (Opcional) */}
       {!previewMode && (
-        <div className="flex items-center justify-between bg-base-200/60 p-3 rounded-lg">
+        <div className="flex items-center justify-between bg-base-200/50 p-3 rounded-lg">
           <div>
             <div className={`badge badge-soft ${statusConfig.className}`}>
               {statusConfig.label}
             </div>
-            <div className="text-sm mt-1 text-neutral text-neutral/70">
+            <div className="text-sm mt-1 text-base-content/70">
               Última actualización:
               <span className="font-semibold ml-1">
                 {formatDateES(currencyExchange.updated_at)}

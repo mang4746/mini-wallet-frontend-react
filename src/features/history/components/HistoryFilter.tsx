@@ -34,7 +34,7 @@ export default function HistoryFilter({ value, onChange }: Props) {
       >
         <option value="" disabled>Estado</option>
         {STATUS_OPTIONS.map(([status, config]) => (
-            <option key={status} value={status} className="hover:font-semibold active:text-neutral active:font-semibold active:bg-base-200">
+            <option key={status} value={status} className="hover:font-semibold active:text-base-content active:font-semibold active:bg-base-200">
             {config.label}
             </option>
         ))}

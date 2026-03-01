@@ -45,7 +45,7 @@ export default function Pagination({
           onChange={(e) => onPerPageChange(Number(e.target.value))}
         >
           {perPageOptions.map((option) => (
-            <option key={option} value={option} className="hover:font-semibold active:text-neutral active:font-semibold active:bg-base-200">
+            <option key={option} value={option} className="hover:font-semibold active:text-base-content active:font-semibold active:bg-base-200">
               {option}
             </option>
           ))}

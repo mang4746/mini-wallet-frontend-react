@@ -45,7 +45,7 @@ export default function Alert({
     >
       <div className="flex items-center gap-2">
         {icon ?? <BiMessageAltError size={18} />}
-        <span className="font-medium mt-5">
+        <span className="font-medium">
           {message ?? children}
         </span>
       </div>

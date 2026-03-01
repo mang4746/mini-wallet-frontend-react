@@ -17,7 +17,11 @@ import { IoAlertCircleOutline } from 'react-icons/io5'
 import { MdOutlineCancel } from 'react-icons/md'
 import ExchangeDetails from './ExchangeDetails'
 
-export default function ExchangeForm() {
+interface Props {
+  onSuccessExchange?: () => void
+}
+
+export default function ExchangeForm({ onSuccessExchange }: Props) {
 
   const { showAlert } = useAlert()
 
@@ -114,6 +118,9 @@ export default function ExchangeForm() {
           setStep(1)
           setPreviewData(null)
           reset()
+
+          // Manda señal para refrescar wallets
+          onSuccessExchange?.()
 
           // SEGUNDO ALERT
           /* showAlert({
