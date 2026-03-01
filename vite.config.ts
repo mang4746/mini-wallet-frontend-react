@@ -18,6 +18,11 @@ export default defineConfig(({ mode }) => {
     server: {
       // host: "0.0.0.0",
       port: Number(env.VITE_PORT)
-    }
+    },
+    test: {
+      globals: true,
+      environment: 'jsdom',
+      setupFiles: './src/test/setup.ts',
+    },
   }
 })
