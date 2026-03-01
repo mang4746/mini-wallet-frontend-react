@@ -36,7 +36,6 @@ export default function WalletCard({ wallet }: Props) {
           <p className="text-base-content text-2xl font-semibold">
             {formatFixedNoRound(balance, currency.precision)}
           </p>
-
         </div>
       </div>
     </div>

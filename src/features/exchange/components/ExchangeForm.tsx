@@ -276,6 +276,8 @@ export default function ExchangeForm({ onSuccessExchange }: Props) {
           {step === 2 && previewData && (
             <>
               <ExchangeDetails currencyExchange={previewData} previewMode />
+
+              <div className="divider text-gray-400 my-2"></div>
               
               <div className="mt-4 flex gap-2">
                 <button

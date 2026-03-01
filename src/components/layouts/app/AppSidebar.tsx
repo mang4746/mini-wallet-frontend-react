@@ -34,7 +34,7 @@ export function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
         <nav>
           <ul className="menu rounded-box w-full">
             <li>
-              <h2 className="menu-title">Menu</h2>
+              <h2 className="menu-title text-xs font-semibold">MENU</h2>
               <ul className="space-y-2">
                 {menuItems.map(({ label, path, icon: Icon, end }) => (
                   <NavLink

@@ -2,7 +2,7 @@ import { Outlet } from 'react-router-dom'
 
 export default function GuestLayout() {
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-base-200/50">
       <Outlet />
     </div>
   )
