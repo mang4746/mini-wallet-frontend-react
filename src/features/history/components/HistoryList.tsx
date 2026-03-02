@@ -26,7 +26,7 @@ export default function HistoryList() {
   const [perPage, setPerPage] = useState(10)
 
   // Mensajes
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  // const [successMessage, setSuccessMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   // Modal
