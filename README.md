@@ -281,3 +281,19 @@ La aplicación estará disponible en:
     
     # Reconstruir imagen si cambia el .env.production
     docker build --no-cache  -t mini-wallet-frontend . 	
+
+## Usuarios Demo
+
+Desde el Backend se crean automáticamente los siguientes usuarios de prueba:
+
+    #Usuario 1
+    Email: miguel@example.com  
+    Username: miguel
+    #Usuario 2
+    Email: maria@example.com  
+    Username: maria
+    #Usuario 3
+    Email: pepito@example.com  
+    Username: pepito
+    
+    Password para todos: Wallet-2026
