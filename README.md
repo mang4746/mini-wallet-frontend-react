@@ -297,3 +297,7 @@ Desde el Backend se crean automáticamente los siguientes usuarios de prueba:
     Username: pepito
     
     Password para todos: Wallet-2026
+
+## Demo de proyecto
+
+Se puede visualizar en [mini-wallet-frontend](https://mini-wallet-frontend-react.vercel.app/) 
