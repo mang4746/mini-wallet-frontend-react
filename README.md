@@ -164,6 +164,7 @@ Ejecuta todas las pruebas E2E por consola (ideal para CI).
 ## Estructura del Proyecto
 
 El proyecto sigue una estructura organizada por dominio.
+
     src/ 
      ├── components / 
      ├── features / 
@@ -269,9 +270,14 @@ La aplicación estará disponible en:
 
 **6. Otros comandos**
 
-    docker ps					# Para ver contenedores activos
-    Detener contenedor 			# docker stop <container_id>
-    docker rm <container_id> 	# Eliminar contenedor
-    docker build --no-cache  -t mini-wallet-frontend . 	# Reconstruir imagen si cambia el .env.production
-
-
+    # Para ver contenedores activos
+    docker ps	
+    
+    # Detener contenedor 
+    docker stop <container_id>
+    
+    # Eliminar contenedor
+    docker rm <container_id>
+    
+    # Reconstruir imagen si cambia el .env.production
+    docker build --no-cache  -t mini-wallet-frontend . 	
