@@ -21,7 +21,7 @@ export default function ExchangeDetails({
 
       {/* STATUS SECTION (Opcional) */}
       {!previewMode && (
-        <div className="flex items-center justify-between bg-base-200/50 p-3 rounded-lg">
+        <div className="flex items-center justify-between bg-base-200/40 p-3 rounded-lg">
           <div>
             <div className={`badge badge-soft ${statusConfig.className}`}>
               {statusConfig.label}
