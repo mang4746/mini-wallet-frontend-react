@@ -298,6 +298,6 @@ Desde el Backend se crean automáticamente los siguientes usuarios de prueba:
     
     Password para todos: Wallet-2026
 
-## Demo de proyecto
+## Deploy Demo del proyecto
 
 Se puede visualizar en [mini-wallet-frontend](https://mini-wallet-frontend-react.vercel.app/) 
