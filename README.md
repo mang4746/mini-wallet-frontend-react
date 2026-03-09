@@ -209,7 +209,7 @@ Configurar las siguientes variables:
     VITE_API_URL=http://localhost:3000 
     VITE_PORT=5173
 
-### Descripción
+Descripción:
 
 -   **VITE_API_URL** → URL del backend.
 -   **VITE_PORT** → Puerto donde se ejecutará el frontend.
