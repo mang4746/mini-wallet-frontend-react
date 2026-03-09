@@ -26,7 +26,11 @@ export function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
       >
         <div className="p-6 text-center border-b border-base-200">
           <div className="text-primary font-bold text-lg flex items-center gap-2 mt-2">
-            <SiWalletconnect size={24} />
+            <img
+              src="/mini-wallet-icon.ico"
+              alt="Mini Wallet"
+              className="w-7 h-7"
+            />
             Mini Wallet
           </div>
         </div>

@@ -54,7 +54,12 @@ export default function LoginForm() {
   return (
     <>
       <form onSubmit={handleSubmit(onSubmit)} className="card-body">
-        <div className="text-center">
+        <div className="text-center flex flex-col items-center gap-1">
+          <img
+            src="/mini-wallet-icon.png"
+            alt="Mini Wallet"
+            className="w-14 h-14"
+          />
           <h2 className="text-3xl font-medium">Iniciar sesión</h2>
         </div>
 
