@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import { SiWalletconnect } from "react-icons/si";
 import { menuItems } from "@/config/navigation";
 
 interface AppSidebarProps {
